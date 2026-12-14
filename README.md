@@ -7,13 +7,20 @@
 **Marcar antes de podar.**
 
 Ferramenta local e privada da família 4xx que varre uma pasta de código
-e marca, com fita laranja e evidência `arquivo:linha`, três sinais de
+e marca, com fita vermelha e evidência `arquivo:linha`, três sinais de
 poda: **símbolos definidos sem referência** (galhos secos), **blocos
 duplicados** e **arquivos órfãos**. Ela nunca apaga nem altera nada —
 quem decide a tesoura é você. Escrita em Go 1.22, só biblioteca padrão,
 sem rede: a interface web escuta apenas em `127.0.0.1:4040`.
 
-![Ficha de poda do exemplo embutido](assets/print.png)
+Ao abrir a interface, você entra no pomar: céu claro, uma árvore
+desenhada à mão ocupando o centro, tesoura de poda encostada no
+tronco e placa de madeira pendurada por cordas. Cada símbolo morto
+da varredura amarra uma **fita vermelha com etiquetinha** num galho
+seco da árvore, e os achados completos pendem como etiquetas de
+papel num barbante, com o resumo em plaquinhas espetadas na grama.
+
+![Pomar em poda: árvore com fitas vermelhas e etiquetas nos galhos secos da demo](assets/print.png)
 
 ## O que ele procura
 
@@ -77,7 +84,7 @@ Ou pelos atalhos do `Makefile`: `make demo`, `make serve`, `make test`,
 
 | Rota | Método | Resposta |
 |---|---|---|
-| `/` | GET | interface web (caderno de poda) |
+| `/` | GET | interface web (pomar em poda) |
 | `/api/health` | GET | `{"ok":true,"agente":"ARA 404 Desbaste","porta":4040,"apaga":false,"rede":false}` |
 | `/api/demo` | GET | relatório do exemplo embutido |
 | `/api/scan` | POST `{"path":"/pasta"}` | relatório da pasta |
@@ -111,7 +118,7 @@ ara404/
 ├── cmd/ara404/main.go          CLI
 ├── internal/desbaste/          núcleo: varredura, símbolos, duplicados,
 │                               órfãos, exemplo embutido, gráfico SVG
-├── internal/web/               interface de poda + API JSON (127.0.0.1)
+├── internal/web/               pomar em poda + API JSON (127.0.0.1)
 ├── assets/                     logo.svg, grafico.svg, demo.gif, print.png
 ├── tools/make_gifs.py          gera demo.gif e print.png (820×460, PIL)
 ├── Makefile · CHANGELOG.md · LICENSE (MIT)
