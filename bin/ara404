@@ -1,0 +1,6 @@
+#!/bin/sh
+# Lançador do ARA 404 Desbaste: compila e roda a partir da raiz do repo.
+set -eu
+RAIZ=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$RAIZ"
+exec go run ./cmd/ara404 "$@"
