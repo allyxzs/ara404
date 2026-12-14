@@ -1,0 +1,6 @@
+# Binários e caches locais
+/ara404
+*.test
+*.out
+__pycache__/
+.DS_Store

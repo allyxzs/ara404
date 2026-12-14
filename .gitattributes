@@ -1,0 +1,5 @@
+*.go linguist-language=Go
+tools/*.py linguist-generated=true
+assets/*.svg linguist-generated=true
+assets/*.gif binary
+assets/*.png binary
