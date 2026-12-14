@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360" role="img" aria-label="Resumo da demo do ARA 404 Desbaste">
+<rect width="820" height="360" fill="#f7f1df"/>
+<text x="40" y="48" font-family="Georgia,serif" font-size="26" fill="#3c2f1d">ARA 404 Desbaste — demo</text>
+<text x="40" y="74" font-family="Georgia,serif" font-size="14" fill="#6b5a3e">Marcar antes de podar · exemplo embutido, valores reais da varredura</text>
+<text x="40" y="121" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">arquivos</text>
+<rect x="180" y="104" width="475" height="24" rx="3" fill="#5b7f3c"/>
+<text x="665" y="121" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">7</text>
+<text x="40" y="169" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">símbolos</text>
+<rect x="180" y="152" width="600" height="24" rx="3" fill="#7a9a4e"/>
+<text x="790" y="169" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">9</text>
+<text x="40" y="217" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">galhos secos</text>
+<rect x="180" y="200" width="351" height="24" rx="3" fill="#b5541e"/>
+<text x="541" y="217" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">5</text>
+<text x="40" y="265" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">duplicados</text>
+<rect x="180" y="248" width="102" height="24" rx="3" fill="#c98a2d"/>
+<text x="292" y="265" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">1</text>
+<text x="40" y="313" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">órfãos</text>
+<rect x="180" y="296" width="226" height="24" rx="3" fill="#8a5a33"/>
+<text x="416" y="313" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">3</text>
+<text x="40" y="348" font-family="Georgia,serif" font-size="12" fill="#6b5a3e">Heurística textual declarada · nada é apagado</text>
+</svg>

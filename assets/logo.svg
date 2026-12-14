@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 64 64" role="img" aria-label="ARA 404 Desbaste">
+  <rect width="64" height="64" rx="10" fill="#f7f1df"/>
+  <path d="M32 58 C30 40 30 26 32 10" stroke="#8a5a33" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M32 34 C22 30 15 22 13 12" stroke="#8a5a33" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M32 26 C42 22 49 15 51 6" stroke="#a97c50" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M31 44 C24 42 18 38 15 32" stroke="#a97c50" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="12" cy="10" rx="7" ry="4.5" fill="#7a9a4e" transform="rotate(-38 12 10)"/>
+  <ellipse cx="53" cy="6" rx="7" ry="4.5" fill="#4a6b2f" transform="rotate(-30 53 6)"/>
+  <ellipse cx="14" cy="30" rx="6" ry="4" fill="#5b7f3c" transform="rotate(-24 14 30)"/>
+  <rect x="40" y="16" width="17" height="7" rx="2" fill="#e4572e" transform="rotate(28 48 19)"/>
+  <path d="M18 58 H46" stroke="#5b7f3c" stroke-width="3" stroke-linecap="round"/>
+</svg>
