@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Testes e vet
+        run: |
+          go vet ./...
+          go test ./...
+      - name: Grafico confere byte a byte
+        run: |
+          chmod +x bin/ara404
+          ./bin/ara404 grafico | diff - assets/grafico.svg
+          ./bin/ara404 demo
