@@ -142,8 +142,9 @@ func Formata(r Relatorio) string {
 	return b.String()
 }
 
-// Grafico gera o SVG determinístico do resumo da demo: quatro barras
-// em verde/madeira, sem fontes externas nem relógio.
+// Grafico gera o SVG determinístico do resumo da demo: o pomar em
+// poda (céu em degradê, árvore com fitas vermelhas nos galhos secos)
+// ao lado das barras-tábua, sem fontes externas nem relógio.
 func Grafico() (string, error) {
 	rel, err := Demo()
 	if err != nil {
@@ -157,7 +158,7 @@ func Grafico() (string, error) {
 	barras := []barra{
 		{"arquivos", rel.Resumo.Arquivos, "#5b7f3c"},
 		{"símbolos", rel.Resumo.Simbolos, "#7a9a4e"},
-		{"galhos secos", rel.Resumo.Mortos, "#b5541e"},
+		{"galhos secos", rel.Resumo.Mortos, "#c1272d"},
 		{"duplicados", rel.Resumo.Duplicados, "#c98a2d"},
 		{"órfãos", rel.Resumo.Orfaos, "#8a5a33"},
 	}
@@ -169,17 +170,53 @@ func Grafico() (string, error) {
 	}
 	var s strings.Builder
 	s.WriteString(`<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360" role="img" aria-label="Resumo da demo do ARA 404 Desbaste">` + "\n")
-	s.WriteString(`<rect width="820" height="360" fill="#f7f1df"/>` + "\n")
-	s.WriteString(`<text x="40" y="48" font-family="Georgia,serif" font-size="26" fill="#3c2f1d">ARA 404 Desbaste — demo</text>` + "\n")
-	s.WriteString(`<text x="40" y="74" font-family="Georgia,serif" font-size="14" fill="#6b5a3e">Marcar antes de podar · exemplo embutido, valores reais da varredura</text>` + "\n")
+	s.WriteString(`<defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">` +
+		`<stop offset="0" stop-color="#a8d8ee"/><stop offset=".62" stop-color="#eaf7dc"/>` +
+		`<stop offset="1" stop-color="#cfe3a4"/></linearGradient></defs>` + "\n")
+	s.WriteString(`<rect width="820" height="360" fill="url(#ceu)"/>` + "\n")
+	s.WriteString(`<circle cx="764" cy="46" r="26" fill="#ffe58a"/>` + "\n")
+	s.WriteString(`<ellipse cx="96" cy="52" rx="58" ry="17" fill="#ffffff" opacity=".85"/>` + "\n")
+	s.WriteString(`<path d="M0 318 Q410 292 820 318 V360 H0 Z" fill="#86b45c"/>` + "\n")
+	// Árvore do pomar à esquerda: copa, galhos secos nus com fitas
+	// vermelhas e a tesoura encostada no tronco.
+	s.WriteString(`<path d="M126 330 C130 278 132 232 134 196 L144 196 C146 232 148 278 154 330 Z" fill="#7c4a21"/>` + "\n")
+	s.WriteString(`<g stroke="#6e451d" fill="none" stroke-linecap="round">` +
+		`<path d="M138 210 C104 192 78 172 60 142" stroke-width="11"/>` +
+		`<path d="M140 204 C172 186 198 164 214 134" stroke-width="11"/>` +
+		`<path d="M139 198 C139 162 139 132 139 104" stroke-width="10"/></g>` + "\n")
+	s.WriteString(`<g><ellipse cx="72" cy="136" rx="52" ry="38" fill="#5d8a38"/>` +
+		`<ellipse cx="208" cy="128" rx="54" ry="40" fill="#5d8a38"/>` +
+		`<ellipse cx="140" cy="104" rx="62" ry="44" fill="#7fae56"/>` +
+		`<ellipse cx="140" cy="156" rx="58" ry="38" fill="#86b45c"/></g>` + "\n")
+	s.WriteString(`<g fill="#c1272d"><circle cx="104" cy="138" r="7"/><circle cx="168" cy="116" r="7"/>` +
+		`<circle cx="140" cy="166" r="6"/></g>` + "\n")
+	s.WriteString(`<g stroke="#b09a7a" fill="none" stroke-linecap="round">` +
+		`<path d="M196 150 C228 134 252 116 270 90" stroke-width="7"/>` +
+		`<path d="M84 160 C54 150 32 134 18 112" stroke-width="7"/>` +
+		`<path d="M146 92 C154 66 162 48 176 30" stroke-width="6"/></g>` + "\n")
+	s.WriteString(`<g fill="#c1272d"><path d="M252 104 l-11 20 l9 -3 l2 10 l8 -22 z"/>` +
+		`<path d="M34 124 l-11 20 l9 -3 l2 10 l8 -22 z"/>` +
+		`<path d="M166 44 l-11 20 l9 -3 l2 10 l8 -22 z"/></g>` + "\n")
+	s.WriteString(`<g transform="translate(164 272) rotate(14)">` +
+		`<path d="M0 0 L-9 -48 Q-2 -52 3 -46 L5 -4 Z" fill="#cfd6da" stroke="#7d878d" stroke-width="2"/>` +
+		`<path d="M4 0 L20 -44 Q26 -41 23 -34 L9 3 Z" fill="#e3e9ec" stroke="#7d878d" stroke-width="2"/>` +
+		`<circle cx="4" cy="1" r="4.5" fill="#5d3717"/>` +
+		`<path d="M1 5 C-9 18 -11 31 -7 43" stroke="#c1272d" stroke-width="7" fill="none" stroke-linecap="round"/>` +
+		`<path d="M8 5 C17 17 20 30 17 42" stroke="#a31f24" stroke-width="7" fill="none" stroke-linecap="round"/></g>` + "\n")
+	s.WriteString(`<text x="292" y="54" font-family="Georgia,serif" font-size="26" fill="#33240f">ARA 404 Desbaste — demo</text>` + "\n")
+	s.WriteString(`<text x="292" y="80" font-family="Georgia,serif" font-size="14" fill="#4c3a1c">Marcar antes de podar · exemplo embutido, valores reais</text>` + "\n")
 	for i, b := range barras {
-		y := 104 + i*48
-		largura := 40 + (560*b.valor)/max
-		fmt.Fprintf(&s, `<text x="40" y="%d" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">%s</text>`+"\n", y+17, b.rotulo)
-		fmt.Fprintf(&s, `<rect x="180" y="%d" width="%d" height="24" rx="3" fill="%s"/>`+"\n", y, largura, b.cor)
-		fmt.Fprintf(&s, `<text x="%d" y="%d" font-family="Georgia,serif" font-size="15" fill="#3c2f1d">%d</text>`+"\n", 190+largura, y+17, b.valor)
+		y := 104 + i*44
+		largura := 30 + (300*b.valor)/max
+		fmt.Fprintf(&s, `<text x="292" y="%d" font-family="Georgia,serif" font-size="15" fill="#33240f">%s</text>`+"\n", y+17, b.rotulo)
+		fmt.Fprintf(&s, `<rect x="404" y="%d" width="%d" height="24" rx="3" fill="%s" stroke="#5d3717" stroke-width="1.5"/>`+"\n", y, largura, b.cor)
+		fmt.Fprintf(&s, `<path d="M408 %d H%d" stroke="rgba(255,243,214,.45)" stroke-width="2"/>`+"\n", y+8, 400+largura)
+		if b.rotulo == "galhos secos" {
+			fmt.Fprintf(&s, `<path d="M%d %d l-9 17 l8 -2 l2 8 l7 -18 z" fill="#7d141a"/>`+"\n", 398+largura, y+2)
+		}
+		fmt.Fprintf(&s, `<text x="%d" y="%d" font-family="Georgia,serif" font-size="15" fill="#33240f">%d</text>`+"\n", 414+largura, y+17, b.valor)
 	}
-	s.WriteString(`<text x="40" y="348" font-family="Georgia,serif" font-size="12" fill="#6b5a3e">Heurística textual declarada · nada é apagado</text>` + "\n")
+	s.WriteString(`<text x="292" y="344" font-family="Georgia,serif" font-size="12" fill="#4c3a1c">Heurística textual declarada · nada é apagado</text>` + "\n")
 	s.WriteString("</svg>\n")
 	return s.String(), nil
 }
